@@ -1,0 +1,21 @@
+# ---- Backend (Python) ----
+backend/.env
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/audit.db
+backend/data/chroma_db/
+backend/.venv/
+backend/venv/
+backend/.pytest_cache/
+
+# ---- Frontend (Node/Vite) ----
+frontend/.env
+frontend/node_modules/
+frontend/dist/
+
+# ---- Genéricos ----
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

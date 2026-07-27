@@ -1,0 +1,227 @@
+:root {
+  /* Paleta extraída del logo real de Emermédica */
+  --em-azul: #1B5395;
+  --em-azul-oscuro: #0F3755;
+  --em-rojo: #D8252B;
+  --em-azul-claro: #E7EFF6;
+  --gris-texto: #1B2733;
+  --gris-suave: #64748B;
+  --borde: #DCE4EC;
+  --fondo: #F5F8FA;
+
+  /* Colores funcionales de triage (semánticos, no decorativos) */
+  --triage-I: #D8252B;
+  --triage-II: #E0792C;
+  --triage-III: #C99A1E;
+  --triage-IV: #1E7A4C;
+
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--gris-texto);
+}
+
+.app-shell {
+  max-width: 880px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  box-shadow: 0 0 40px rgba(15, 55, 85, 0.06);
+}
+
+/* Franja de marca: eco directo del swoosh rojo→azul del logo */
+.brand-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, var(--em-rojo) 0%, var(--em-rojo) 35%, var(--em-azul) 65%, var(--em-azul) 100%);
+}
+
+.app-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-header .brand-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.app-header .header-text h1 {
+  font-size: 16.5px;
+  margin: 0;
+  color: var(--em-azul-oscuro);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app-header .header-text p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--gris-suave);
+}
+
+.disclaimer-bar {
+  background: var(--em-azul-claro);
+  color: var(--em-azul-oscuro);
+  font-size: 12.5px;
+  padding: 9px 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--borde);
+}
+
+.chat-area {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--em-azul);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-bottom-left-radius: 4px;
+}
+
+.input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px 22px;
+  border-top: 1px solid var(--borde);
+}
+
+.input-bar input {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  font-size: 14.5px;
+  font-family: inherit;
+}
+
+.input-bar input:focus {
+  outline: 2px solid var(--em-azul);
+  outline-offset: 1px;
+}
+
+.input-bar button, .action-button {
+  background: var(--em-azul);
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.input-bar button:hover:not(:disabled), .action-button:hover:not(:disabled) {
+  background: var(--em-azul-oscuro);
+}
+
+.input-bar button:disabled, .action-button:disabled {
+  background: var(--gris-suave);
+  cursor: not-allowed;
+}
+
+.triage-ready-bar {
+  margin: 0 24px 16px;
+  padding: 12px 16px;
+  background: var(--em-azul-claro);
+  border: 1px solid var(--em-azul);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  gap: 12px;
+}
+
+.triage-card {
+  margin: 0 24px 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+}
+
+.triage-card-band {
+  padding: 14px 18px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.triage-card-band .nivel {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.triage-card-band .prioridad {
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+.triage-card-body {
+  background: white;
+  padding: 16px 18px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.triage-card-body .campo-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gris-suave);
+  margin-bottom: 2px;
+}
+
+.error-banner {
+  margin: 0 24px 12px;
+  padding: 10px 14px;
+  background: #FDEDEE;
+  border: 1px solid var(--triage-I);
+  color: var(--triage-I);
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+.loading-dots {
+  align-self: flex-start;
+  color: var(--gris-suave);
+  font-size: 13px;
+  padding: 4px 14px;
+}

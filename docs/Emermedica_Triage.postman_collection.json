@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Emermédica - Asistente de Triage",
+    "description": "Colección de la API del prototipo de triage inteligente. Incluye los 4 casos de prueba del enunciado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "session_id_caso1", "value": "caso1-dolor-pecho" },
+    { "key": "session_id_caso2", "value": "caso2-fiebre" },
+    { "key": "session_id_caso3", "value": "caso3-tos-congestion" },
+    { "key": "session_id_caso4", "value": "caso4-garganta-leve" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Caso 1 - Dolor torácico + disnea (esperado: Triage I)",
+      "item": [
+        {
+          "name": "1. Chat - reporte inicial",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/chat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso1}}\",\n  \"message\": \"Tengo un dolor fuerte en el pecho y me cuesta mucho respirar\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Triage",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/triage",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso1}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Atención médica",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/atencion",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso1}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caso 2 - Fiebre 39° 3 días (esperado: Triage II)",
+      "item": [
+        {
+          "name": "1. Chat - reporte inicial",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/chat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso2}}\",\n  \"message\": \"Tengo fiebre de 39 grados desde hace 3 días\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Triage",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/triage",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso2}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Atención médica",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/atencion",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso2}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caso 3 - Tos y congestión (esperado: Triage III o IV)",
+      "item": [
+        {
+          "name": "1. Chat - reporte inicial",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/chat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso3}}\",\n  \"message\": \"Tengo tos y congestión nasal desde hace 2 días\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Triage",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/triage",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso3}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caso 4 - Dolor leve de garganta (esperado: Triage IV)",
+      "item": [
+        {
+          "name": "1. Chat - reporte inicial",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/chat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso4}}\",\n  \"message\": \"Tengo un dolor leve de garganta, nada más\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Triage",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/triage",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id_caso4}}\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
